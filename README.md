@@ -9,6 +9,8 @@ stylesheet, and the logic pulled out of the DOM code into pure functions with un
 
 **Live demo:** https://anilduz.github.io/Javascript/
 
+🇹🇷 [Türkçe açıklama](#türkçe)
+
 ## What's inside
 
 | Page                           | What it shows                                                                                                                                                                                             |
@@ -73,6 +75,40 @@ toasts, visible focus styles, keyboard support everywhere, and reduced-motion su
 `.github/workflows/ci.yml` runs lint, format check, tests and the build on every push and
 pull request. `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages
 (Settings → Pages → Source: **GitHub Actions**).
+
+## Türkçe
+
+Bu repo, front-end temellerini öğrenirken yazdığım vanilla JavaScript alıştırma sayfalarının küçük, çok sayfalı bir uygulama olarak yeniden yazılmış hali. Framework yok, çalışma zamanı bağımlılığı yok: düz ES modülleri, ortak bir stil dosyası ve DOM kodundan ayrılıp unit testlerle kapsanan saf fonksiyonlar.
+
+**Canlı demo:** https://anilduz.github.io/Javascript/
+
+### Sayfalar
+
+- **Metin araçları**: Rastgele kelime üretme, canlı kelime/karakter sayımı, karakter veya alt metin arama, en sık geçen 10 karakter, okunabilir kontrastlı rastgele renk.
+- **Kişi istatistikleri**: Erişilebilir hata mesajlarıyla doğrulanan form, sıralanabilir tablo; yaş ortalamaları ve dağılımlar `filter`/`reduce` ile hesaplanır.
+- **Renk ızgarası ve arayüz oyun alanı**: Seed'lenebilir rastgele renk ızgarası, ok tuşlarıyla gezinme, renk seçici ve native `<dialog>` ile bir **demo** giriş ekranı.
+- **Todo** _(yeni)_: Ekleme, yerinde düzenleme, filtreleme, sıralama; `localStorage`'a kaydedilir ve sekmeler arasında senkronize olur.
+- **Repo gezgini** _(yeni)_: Bir GitHub kullanıcısının public repolarını `fetch` + `AbortController` ile yükler; arama, filtre, sıralama ve dil dağılımı sunar.
+
+İlk üç sayfa orijinal alıştırmaların yeniden yazımıdır; orijinalleri, düzeltilen hataların listesiyle birlikte `legacy/` klasöründe olduğu gibi duruyor.
+
+> Oyun alanı sayfasındaki giriş ekranı sadece bir arayüz alıştırmasıdır. Kontrolü tarayıcıda yapar ve hiçbir şeyi korumaz. Örnek kişi verileri hayalidir; girdiğiniz hiçbir bilgi sayfadan dışarı çıkmaz.
+
+### Çalıştırma
+
+Node.js 20.19+ gerekir (22 önerilir).
+
+```bash
+npm install
+npm run dev            # Vite geliştirme sunucusu
+npm test               # testleri bir kez çalıştırır
+npm run lint           # ESLint
+npm run build          # dist/ altına statik build
+```
+
+### Test ve erişilebilirlik
+
+`src/lib` altındaki mantık unit testlerle kapsanıyor (Türkçe'ye duyarlı büyük/küçük harf dönüşümü ve sıralama dahil). `tests/pages.test.js` her sayfayı jsdom'a yükleyip arayüzü sürüyor; bir id değişirse ya da event handler bozulursa CI kırılıyor. Sayfalar semantik yapı, skip link, etiketli form alanları, klavye desteği ve reduced-motion desteğiyle hazırlandı. Her push'ta CI lint, format, test ve build adımlarını çalıştırır; deploy workflow'u `dist/` klasörünü GitHub Pages'e yayınlar.
 
 ## License
 
