@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse any GitHub user's public repositories with fetch, filters and a language breakdown."
+    />
+    <title>Repo explorer · JS exercises</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7df1e'/%3E%3Ctext x='17' y='26' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="../index.html">JS exercises</a>
+        <nav class="site-nav" aria-label="Exercises">
+          <ul>
+            <li><a href="text-tools.html">Text tools</a></li>
+            <li><a href="people-stats.html">People stats</a></li>
+            <li><a href="color-grid.html">Color grid</a></li>
+            <li><a href="todo.html">Todo</a></li>
+            <li><a href="repo-explorer.html" aria-current="page">Repo explorer</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="inner">
+      <div class="page-intro">
+        <h1>Repo explorer</h1>
+        <p>
+          Uses <code>fetch</code> with <code>AbortController</code> against the public GitHub REST
+          API (no token, so about 60 requests per hour per IP). Filter, sort and see which languages
+          a user writes in.
+        </p>
+      </div>
+
+      <form id="user-form" class="card inline" style="align-items: end">
+        <div class="field" style="margin: 0; flex: 1 1 16rem">
+          <label for="username">GitHub username</label>
+          <input
+            id="username"
+            name="username"
+            value="Anilduz"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="username-error"
+          />
+        </div>
+        <button type="submit" id="load-button">Load repositories</button>
+        <p class="error" id="username-error" role="alert" style="flex-basis: 100%"></p>
+      </form>
+
+      <div
+        class="grid grid-2"
+        style="
+          margin-top: 1rem;
+          align-items: start;
+          grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+        "
+      >
+        <section class="card" aria-labelledby="repos-heading">
+          <h2 id="repos-heading">Repositories <span id="repo-count" class="hint"></span></h2>
+          <div class="toolbar">
+            <label class="visually-hidden" for="query">Search repositories</label>
+            <input
+              id="query"
+              type="search"
+              placeholder="Search name or description"
+              style="flex: 1 1 12rem; width: auto"
+            />
+            <label class="visually-hidden" for="language">Language</label>
+            <select id="language" style="width: auto">
+              <option value="">All languages</option>
+            </select>
+            <label class="visually-hidden" for="sort">Sort by</label>
+            <select id="sort" style="width: auto">
+              <option value="updated">Recently pushed</option>
+              <option value="stars">Most stars</option>
+              <option value="name">Name</option>
+            </select>
+            <label class="inline"><input type="checkbox" id="forks" checked /> Forks</label>
+          </div>
+          <div id="repo-status" role="status" aria-live="polite" class="hint"></div>
+          <ul id="repo-list" class="repo-list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="lang-heading">
+          <h2 id="lang-heading">Languages</h2>
+          <div id="lang-bar" class="lang-bar" aria-hidden="true"></div>
+          <ul id="lang-list" class="lang-list"></ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        Vanilla JavaScript, no frameworks. Source on
+        <a href="https://github.com/Anilduz/Javascript">GitHub</a>.
+      </div>
+    </footer>
+    <script type="module" src="../src/pages/repo-explorer.js"></script>
+  </body>
+</html>

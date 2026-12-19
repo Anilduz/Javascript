@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Generate random words, count words and search characters." />
+    <title>Text tools · JS exercises</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7df1e'/%3E%3Ctext x='17' y='26' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="../index.html">JS exercises</a>
+        <nav class="site-nav" aria-label="Exercises">
+          <ul>
+            <li><a href="text-tools.html" aria-current="page">Text tools</a></li>
+            <li><a href="people-stats.html">People stats</a></li>
+            <li><a href="color-grid.html">Color grid</a></li>
+            <li><a href="todo.html">Todo</a></li>
+            <li><a href="repo-explorer.html">Repo explorer</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="inner">
+      <div class="page-intro">
+        <h1>Text tools</h1>
+        <p>
+          Generate random words, then count words and look for characters. You can also type or
+          paste your own text; the stats update as you type.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card" aria-labelledby="text-heading">
+          <h2 id="text-heading">Text</h2>
+          <form id="generate-form" class="inline" style="margin-bottom: 0.75rem">
+            <label for="word-count" class="label">Words</label>
+            <input
+              id="word-count"
+              type="number"
+              min="1"
+              max="5000"
+              value="200"
+              style="max-width: 7rem"
+            />
+            <button type="submit">Generate</button>
+            <button type="button" class="secondary" id="clear-text">Clear</button>
+          </form>
+          <label for="text" class="visually-hidden">Text to analyse</label>
+          <textarea id="text" rows="12" spellcheck="false"></textarea>
+          <dl class="stats" style="margin-top: 1rem" aria-live="polite">
+            <div>
+              <dt>Words</dt>
+              <dd id="stat-words">0</dd>
+            </div>
+            <div>
+              <dt>Characters</dt>
+              <dd id="stat-chars">0</dd>
+            </div>
+            <div>
+              <dt>Without spaces</dt>
+              <dd id="stat-chars-nospace">0</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="grid">
+          <section class="card" aria-labelledby="search-heading">
+            <h2 id="search-heading">Character search</h2>
+            <form id="search-form" novalidate>
+              <div class="field">
+                <label for="needle">Character or text to find</label>
+                <div class="inline">
+                  <input id="needle" autocomplete="off" aria-describedby="needle-error" />
+                  <button type="submit">Search</button>
+                </div>
+                <p class="error" id="needle-error"></p>
+              </div>
+              <label class="inline">
+                <input type="checkbox" id="ignore-case" /> Ignore upper/lower case
+              </label>
+            </form>
+            <p id="search-result" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="card" aria-labelledby="freq-heading">
+            <h2 id="freq-heading">Most common characters</h2>
+            <ol id="frequency" class="mono"></ol>
+          </section>
+
+          <section class="card" id="color-card" aria-labelledby="color-heading">
+            <h2 id="color-heading">Random colour</h2>
+            <p>
+              The original page painted the whole body. This one paints the card and keeps the text
+              readable.
+            </p>
+            <div class="inline">
+              <button type="button" id="random-color">Random colour</button>
+              <output id="color-value" class="mono"></output>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        Vanilla JavaScript, no frameworks. Source on
+        <a href="https://github.com/Anilduz/Javascript">GitHub</a>.
+      </div>
+    </footer>
+    <script type="module" src="../src/pages/text-tools.js"></script>
+  </body>
+</html>

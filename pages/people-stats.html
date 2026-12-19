@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Add people to a list and see age and gender statistics." />
+    <title>People stats · JS exercises</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7df1e'/%3E%3Ctext x='17' y='26' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="../index.html">JS exercises</a>
+        <nav class="site-nav" aria-label="Exercises">
+          <ul>
+            <li><a href="text-tools.html">Text tools</a></li>
+            <li><a href="people-stats.html" aria-current="page">People stats</a></li>
+            <li><a href="color-grid.html">Color grid</a></li>
+            <li><a href="todo.html">Todo</a></li>
+            <li><a href="repo-explorer.html">Repo explorer</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="inner">
+      <div class="page-intro">
+        <h1>People stats</h1>
+        <p>
+          An array of objects, a form that adds to it, and statistics derived from it with
+          <code>filter</code> and <code>reduce</code>. Data only lives in this tab's memory: nothing
+          is saved or sent anywhere, and the sample records are made up.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card" aria-labelledby="form-heading">
+          <h2 id="form-heading">Add a person</h2>
+          <form id="person-form" novalidate>
+            <div class="grid grid-2" style="gap: 0 1rem">
+              <div class="field">
+                <label for="firstName">First name</label>
+                <input
+                  id="firstName"
+                  name="firstName"
+                  maxlength="50"
+                  autocomplete="off"
+                  aria-describedby="firstName-error"
+                />
+                <p class="error" id="firstName-error"></p>
+              </div>
+              <div class="field">
+                <label for="lastName">Last name</label>
+                <input
+                  id="lastName"
+                  name="lastName"
+                  maxlength="50"
+                  autocomplete="off"
+                  aria-describedby="lastName-error"
+                />
+                <p class="error" id="lastName-error"></p>
+              </div>
+              <div class="field">
+                <label for="age">Age</label>
+                <input
+                  id="age"
+                  name="age"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="130"
+                  aria-describedby="age-error"
+                />
+                <p class="error" id="age-error"></p>
+              </div>
+              <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" aria-describedby="gender-error">
+                  <option value="">Choose…</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                </select>
+                <p class="error" id="gender-error"></p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button type="submit">Add person</button>
+              <button type="button" class="secondary" id="load-sample">Load sample data</button>
+              <button type="button" class="danger" id="clear-all">Clear list</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="stats-heading">
+          <h2 id="stats-heading">Statistics</h2>
+          <div class="field" style="max-width: 12rem">
+            <label for="threshold">"Older than" age</label>
+            <input id="threshold" type="number" min="0" max="130" value="20" />
+          </div>
+          <dl class="stats" id="stats" aria-live="polite"></dl>
+          <p id="balance" class="hint" style="margin-top: 0.75rem"></p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="list-heading" style="margin-top: 1rem">
+        <h2 id="list-heading">People <span id="people-count" class="hint"></span></h2>
+        <div class="table-wrap">
+          <table class="data">
+            <caption class="visually-hidden">
+              People in the list. Column headers sort the table.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-key="firstName"><button type="button">First name</button></th>
+                <th scope="col" data-key="lastName"><button type="button">Last name</button></th>
+                <th scope="col" data-key="age"><button type="button">Age</button></th>
+                <th scope="col" data-key="gender"><button type="button">Gender</button></th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="people-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        Vanilla JavaScript, no frameworks. Source on
+        <a href="https://github.com/Anilduz/Javascript">GitHub</a>.
+      </div>
+    </footer>
+    <script type="module" src="../src/pages/people-stats.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A small todo app that keeps its data in localStorage." />
+    <title>Todo · JS exercises</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7df1e'/%3E%3Ctext x='17' y='26' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="../index.html">JS exercises</a>
+        <nav class="site-nav" aria-label="Exercises">
+          <ul>
+            <li><a href="text-tools.html">Text tools</a></li>
+            <li><a href="people-stats.html">People stats</a></li>
+            <li><a href="color-grid.html">Color grid</a></li>
+            <li><a href="todo.html" aria-current="page">Todo</a></li>
+            <li><a href="repo-explorer.html">Repo explorer</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="inner" style="max-width: 44rem">
+      <div class="page-intro">
+        <h1>Todo</h1>
+        <p>
+          State is a plain array updated by pure functions, rendered to the DOM and saved to
+          <code>localStorage</code>. Double-click (or press Enter on) a title to edit it;
+          <kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> reorders.
+        </p>
+      </div>
+
+      <section class="card" aria-labelledby="todo-heading">
+        <h2 id="todo-heading" class="visually-hidden">Todo list</h2>
+        <form id="new-todo-form" class="inline" style="margin-bottom: 1rem">
+          <label for="new-todo" class="visually-hidden">New todo</label>
+          <input id="new-todo" placeholder="What needs doing?" maxlength="200" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="toolbar" style="justify-content: space-between; align-items: center">
+          <div role="group" aria-label="Filter" class="inline" id="filters">
+            <button type="button" class="secondary" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="secondary" data-filter="active" aria-pressed="false">
+              Active
+            </button>
+            <button type="button" class="secondary" data-filter="done" aria-pressed="false">
+              Done
+            </button>
+          </div>
+          <div class="inline">
+            <button type="button" class="secondary" id="toggle-all">Mark all done</button>
+            <button type="button" class="danger" id="clear-done">Clear done</button>
+          </div>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        <p id="todo-count" class="hint" role="status"></p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        Vanilla JavaScript, no frameworks. Source on
+        <a href="https://github.com/Anilduz/Javascript">GitHub</a>.
+      </div>
+    </footer>
+    <script type="module" src="../src/pages/todo.js"></script>
+  </body>
+</html>

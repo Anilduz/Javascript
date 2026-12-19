@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A random colour grid with keyboard navigation, a colour picker and a demo login dialog."
+    />
+    <title>Color grid · JS exercises</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7df1e'/%3E%3Ctext x='17' y='26' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="../index.html">JS exercises</a>
+        <nav class="site-nav" aria-label="Exercises">
+          <ul>
+            <li><a href="text-tools.html">Text tools</a></li>
+            <li><a href="people-stats.html">People stats</a></li>
+            <li><a href="color-grid.html" aria-current="page">Color grid</a></li>
+            <li><a href="todo.html">Todo</a></li>
+            <li><a href="repo-explorer.html">Repo explorer</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="inner">
+      <div class="page-intro">
+        <h1>Color grid &amp; UI playground</h1>
+        <p>
+          The old Bootstrap + jQuery playground, rebuilt without either. A numbered grid of random
+          colours (use the arrow keys to move around), a colour picker that repaints the selected
+          cell, and a native <code>&lt;dialog&gt;</code> demo login.
+        </p>
+      </div>
+
+      <form id="grid-form" class="card toolbar" style="align-items: end">
+        <div class="field" style="margin: 0">
+          <label for="rows">Rows</label>
+          <input id="rows" type="number" min="1" max="50" value="16" style="width: 6rem" />
+        </div>
+        <div class="field" style="margin: 0">
+          <label for="cols">Columns</label>
+          <input id="cols" type="number" min="1" max="50" value="16" style="width: 6rem" />
+        </div>
+        <div class="field" style="margin: 0">
+          <label for="seed">Seed <span class="hint">(optional)</span></label>
+          <input id="seed" type="number" placeholder="random" style="width: 8rem" />
+        </div>
+        <button type="submit">Redraw</button>
+        <button
+          type="button"
+          class="secondary"
+          id="toggle-grid"
+          aria-expanded="true"
+          aria-controls="grid-wrap"
+        >
+          Hide grid
+        </button>
+        <button type="button" class="secondary" id="open-login">Demo login…</button>
+      </form>
+
+      <div class="grid grid-2" style="margin-top: 1rem; align-items: start">
+        <section class="card" aria-labelledby="grid-heading" id="grid-wrap">
+          <h2 id="grid-heading">Grid</h2>
+          <p class="hint" id="grid-help">
+            Click a cell or focus the grid and use the arrow keys, Home and End.
+          </p>
+          <div id="color-grid" class="color-grid" aria-describedby="grid-help"></div>
+        </section>
+
+        <section class="card" aria-labelledby="selected-heading">
+          <h2 id="selected-heading">Selected cell</h2>
+          <div id="swatch" class="swatch" aria-hidden="true"><span id="swatch-number"></span></div>
+          <dl class="stats" style="margin-top: 1rem">
+            <div>
+              <dt>Cell</dt>
+              <dd id="sel-index">—</dd>
+            </div>
+            <div>
+              <dt>RGB</dt>
+              <dd id="sel-rgb" class="mono" style="font-size: 1rem">—</dd>
+            </div>
+            <div>
+              <dt>Hex</dt>
+              <dd id="sel-hex" class="mono" style="font-size: 1rem">—</dd>
+            </div>
+          </dl>
+          <div class="channels" style="margin-top: 1rem">
+            <label for="bar-r">Red</label><meter id="bar-r" min="0" max="255"></meter>
+            <label for="bar-g">Green</label><meter id="bar-g" min="0" max="255"></meter>
+            <label for="bar-b">Blue</label><meter id="bar-b" min="0" max="255"></meter>
+          </div>
+          <div class="inline" style="margin-top: 1rem">
+            <label for="picker" class="label">Repaint cell</label>
+            <input type="color" id="picker" value="#ff0000" />
+          </div>
+          <p class="hint" style="margin-top: 1rem">
+            Average colour of the grid: <span id="average" class="mono"></span>
+          </p>
+        </section>
+      </div>
+
+      <dialog id="login-dialog" aria-labelledby="login-title">
+        <form id="login-form" method="dialog" novalidate>
+          <h2 id="login-title" style="margin-top: 0">Demo login</h2>
+          <p class="hint">
+            UI exercise only. The check runs in your browser against <code>demo</code> /
+            <code>demo</code>, nothing is protected and nothing is sent anywhere.
+          </p>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="off" />
+          </div>
+          <p class="error" id="login-error" role="alert"></p>
+          <div class="toolbar" style="margin: 0">
+            <button type="submit" value="login">Sign in</button>
+            <button type="button" class="secondary" id="cancel-login">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        Vanilla JavaScript, no frameworks. Source on
+        <a href="https://github.com/Anilduz/Javascript">GitHub</a>.
+      </div>
+    </footer>
+    <script type="module" src="../src/pages/color-grid.js"></script>
+  </body>
+</html>
